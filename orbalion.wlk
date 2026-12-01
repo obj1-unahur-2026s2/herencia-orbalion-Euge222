@@ -2,7 +2,7 @@ class Equipo{
     const property nombre
     const property nivelDeEnergiaBase
     const property entrenador
-    const property tecnologías = [núcleosGravitacionales, interfacesDeProyecciónMental, cámarasDeFusiónEnergética]
+    const property tecnologías
 
     method energíaTotal() = nivelDeEnergiaBase+tecnologías.valorEnergético()
 }
@@ -40,7 +40,7 @@ class Entrenadores{
     const property nivelDePresiciónEstratégica
     const property estáEnSintoníaConSuEquipo
     const property rolesHomologados = ["Estratega Cuántico", "Arquitecto De Energía", "Guía Mental"]
-    var property rol
+    var rol
 
     method ponerRol(rolAPoner){
         if (!rolesHomologados.contains(rolAPoner))
@@ -51,12 +51,6 @@ class Entrenadores{
     method validarRol(rolAValidar)=
         if (!rolesHomologados.contains(rolAValidar))
             self.error("Rol no homologado por la FOZ")
-
-    override method initialize(){
-      super()
-      self.ponerRol(rol)
-      self.validarRol(rol)
-    }
 }
 class TecnologíasEspeciales{
     const property nombre

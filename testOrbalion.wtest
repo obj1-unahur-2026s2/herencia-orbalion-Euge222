@@ -1,1 +1,13 @@
 import orbalion.*
+
+describe "Checkpoint 1" {
+    const joséEntrenador = new Entrenadores(
+        cantCiclosSolaresDeExp = 10,
+        nivelDePresiciónEstratégica = 85,
+        estáEnSintoníaConSuEquipo = true,
+        rol = "Estratega Cuántico"
+    )
+    test "Un entrenador no puede tener un rol distinto a los autorizados por la FOZ" {
+      assert.throwsException({joséEntrenador.ponerRol("RolNoHomologado")})
+    }
+}

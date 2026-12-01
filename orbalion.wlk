@@ -3,16 +3,33 @@ class Equipo{
     const property nivelDeEnergiaBase
     const property entrenador
     const property tecnologías = [núcleosGravitacionales, interfacesDeProyecciónMental, cámarasDeFusiónEnergética]
+
+    method energíaTotal() = nivelDeEnergiaBase+tecnologías.valorEnergético()
 }
-class Luminicos inherits Equipo{
+class Lumínicos inherits Equipo{
     const property nivelDeRadiacionCapturada
-    const property cristalesSolares  
+    const property cristalesSolares 
+
+    override method energíaTotal()=
+        if (nivelDeRadiacionCapturada<=5000){
+            super()*1.10
+        }
+        else{
+            super()
+        }
 }
 class Sintéticos inherits Equipo{
     const property nivelDeProcesamientoCentral
     const property cantMódulosActivos
+    const property estánCertificados
 
-    method estánCertificados() 
+    override method energíaTotal()=
+        if (cantMódulosActivos>5){
+            super() - (super()*0.20)
+        }
+        else{
+            super()
+        }
 }
 class Etéricos inherits Equipo{
     const property nivelDeFluctuaciónDimensional
@@ -21,15 +38,24 @@ class Etéricos inherits Equipo{
 class Entrenadores{
     const property cantCiclosSolaresDeExp
     const property nivelDePresiciónEstratégica
+    const property estáEnSintoníaConSuEquipo
     const property rolesHomologados = ["Estratega Cuántico", "Arquitecto De Energía", "Guía Mental"]
     var property rol
 
-    method estáEnSintoníaConSuEquipo()
     method ponerRol(rolAPoner){
-        if (rolAPoner != rolesHomologados)
+        if (!rolesHomologados.contains(rolAPoner))
             self.error("Rol no homologado por la FOZ")
         else
             rol = rolAPoner
+    }
+    method validarRol(rolAValidar)=
+        if (!rolesHomologados.contains(rolAValidar))
+            self.error("Rol no homologado por la FOZ")
+
+    override method initialize(){
+      super()
+      self.ponerRol(rol)
+      self.validarRol(rol)
     }
 }
 class TecnologíasEspeciales{
@@ -37,6 +63,7 @@ class TecnologíasEspeciales{
     const property valorEnergético
     var property estáActiva
 }
+
 
 const núcleosGravitacionales = new TecnologíasEspeciales(
   nombre = "Núcleos Gravitacionales",
